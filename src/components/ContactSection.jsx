@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Copy, Mail, MapPin, Phone } from "lucide-react";
+import { Check, CircleAlert, Copy, Mail, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "../i18n/useLanguage.js";
 
 const emailAddress = "putrabhato3917@gmail.com";
@@ -9,12 +9,14 @@ export default function ContactSection() {
   const { t } = useLanguage();
   const [emailCopied, setEmailCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState(null);
 
   async function submitMessage(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
     setIsSubmitting(true);
+    setSubmissionStatus(null);
 
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${emailAddress}`, {
@@ -42,10 +44,13 @@ export default function ContactSection() {
       }
 
       form.reset();
-      window.alert(t("contact.success"));
+      setSubmissionStatus({ type: "success", message: t("contact.success") });
     } catch (error) {
       console.error("Contact form submission failed:", error);
-      window.alert(t("contact.sendError"));
+      setSubmissionStatus({
+        type: "error",
+        message: t("contact.sendError"),
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -155,6 +160,21 @@ export default function ContactSection() {
               <span>{t("contact.formEyebrow")}</span>
               <h3>{t("contact.formTitle")}</h3>
             </div>
+
+            {submissionStatus && (
+              <div
+                aria-live={submissionStatus.type === "error" ? "assertive" : "polite"}
+                className="contact-notification"
+                role={submissionStatus.type === "error" ? "alert" : "status"}
+              >
+                {submissionStatus.type === "success" ? (
+                  <Check aria-hidden="true" size={18} />
+                ) : (
+                  <CircleAlert aria-hidden="true" size={18} />
+                )}
+                <span>{submissionStatus.message}</span>
+              </div>
+            )}
 
             <div className="contact-field">
               <label htmlFor="contact-name">{t("contact.nameLabel")}</label>

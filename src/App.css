@@ -2282,6 +2282,27 @@ html.reveal-ready [data-reveal-item].is-visible {
   letter-spacing: -0.04em;
 }
 
+.contact-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  border: 1px solid #bfdbfe;
+  border-left: 3px solid #2563eb;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.contact-notification svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #2563eb;
+}
+
 .contact-field {
   display: grid;
   gap: 6px;
