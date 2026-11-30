@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="jupiter" cx="30%" cy="25%" r="75%">
+      <stop offset="0" stop-color="#FDE7C7"/>
+      <stop offset="1" stop-color="#B45309"/>
+    </radialGradient>
+    <clipPath id="surface">
+      <circle cx="32" cy="32" r="29"/>
+    </clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="url(#jupiter)"/>
+  <g clip-path="url(#surface)">
+    <path fill="#C77B45" d="M2 16h60v7H2zM1 29h62v6H1zM2 42h60v8H2z"/>
+    <path fill="#F6D6B8" d="M1 23h62v6H1zM1 35h62v7H1zM2 50h60v6H2z"/>
+    <ellipse cx="45" cy="39" rx="6" ry="3.5" fill="#B91C1C" transform="rotate(-8 45 39)"/>
+  </g>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#60A5FA" stroke-opacity=".9" stroke-width="2"/>
+</svg>

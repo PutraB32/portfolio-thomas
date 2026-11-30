@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="mars" cx="30%" cy="25%" r="75%">
+      <stop offset="0" stop-color="#FDBA74"/>
+      <stop offset="1" stop-color="#C2410C"/>
+    </radialGradient>
+    <clipPath id="surface">
+      <circle cx="32" cy="32" r="28"/>
+    </clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="28" fill="url(#mars)"/>
+  <g clip-path="url(#surface)" fill="#7C2D12" fill-opacity=".72">
+    <path d="m8 19 13-4 5 5-3 5-10 2-7-3zM34 10l9 3 4 7-5 4-8-4-5-5zM42 34l11-3 7 6-5 9-10 2-6-7zM15 40l8-4 6 5-2 9-8 3-6-7z"/>
+  </g>
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#60A5FA" stroke-opacity=".9" stroke-width="2"/>
+</svg>
