@@ -9,9 +9,11 @@ import {
 import { useLanguage } from "../i18n/useLanguage.js";
 import astronautImage from "../assets/astronaut.svg";
 import asteroidImage from "../assets/Batu .png";
+import canvaLogo from "../assets/tech-logos/canva.svg";
 import claudeLogo from "../assets/tech-logos/claude.svg";
 import cssLogo from "../assets/tech-logos/css.svg";
 import excelLogo from "../assets/tech-logos/excel.svg";
+import figmaLogo from "../assets/tech-logos/figma.svg";
 import geminiLogo from "../assets/tech-logos/gemini.svg";
 import googleColabLogo from "../assets/tech-logos/google-colab.svg";
 import googleStitchLogo from "../assets/tech-logos/google-stitch.svg";
@@ -38,6 +40,8 @@ const webOverviewSkills = [
   "Laravel",
   "Laragon",
   "Visual Studio Code",
+  "Canva",
+  "Figma",
   "Midtrans",
 ];
 const dataOverviewSkills = ["Excel", "Google Colab", "Power BI"];
@@ -81,6 +85,8 @@ const overviewSkillLogos = {
   "Tailwind CSS": { src: tailwindCssLogo },
   "Vue.js": { src: vueLogo },
   "Visual Studio Code": { src: visualStudioCodeLogo },
+  Canva: { src: canvaLogo },
+  Figma: { src: figmaLogo },
   PHP: { src: phpLogo },
   MySQL: { src: mysqlLogo },
   Laravel: { src: laravelLogo },
