@@ -3,7 +3,6 @@ import {
   Check,
   CircleAlert,
   Copy,
-  GitBranch,
   Mail,
   MapPin,
   Phone,
@@ -138,7 +137,9 @@ export default function ContactSection() {
             </div>
             <div className="contact-detail-row">
               <dt>
-                <GitBranch aria-hidden="true" size={17} />
+                <svg aria-hidden="true" fill="currentColor" height="17" width="17">
+                  <use href="/icons.svg#github-icon" />
+                </svg>
                 <span>{t("contact.github")}</span>
               </dt>
               <dd>
