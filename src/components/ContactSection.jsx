@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Check, CircleAlert, Copy, Mail, MapPin, Phone } from "lucide-react";
+import {
+  Check,
+  CircleAlert,
+  Copy,
+  GitBranch,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { useLanguage } from "../i18n/useLanguage.js";
 
 const emailAddress = "putrabhato3917@gmail.com";
@@ -126,6 +134,21 @@ export default function ContactSection() {
                       : t("contact.copyEmail")}
                   </span>
                 </button>
+              </dd>
+            </div>
+            <div className="contact-detail-row">
+              <dt>
+                <GitBranch aria-hidden="true" size={17} />
+                <span>{t("contact.github")}</span>
+              </dt>
+              <dd>
+                <a
+                  href="https://github.com/PutraB32"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  github.com/PutraB32
+                </a>
               </dd>
             </div>
             <div className="contact-detail-row">
