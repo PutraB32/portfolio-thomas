@@ -138,7 +138,7 @@ export default function ContactSection() {
             <div className="contact-detail-row">
               <dt>
                 <svg aria-hidden="true" fill="currentColor" height="17" width="17">
-                  <use href="/icons.svg#github-icon" />
+                  <use href={`${import.meta.env.BASE_URL}icons.svg#github-icon`} />
                 </svg>
                 <span>{t("contact.github")}</span>
               </dt>
