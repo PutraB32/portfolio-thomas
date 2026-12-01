@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Download, Menu, X } from "lucide-react";
 import { useLanguage } from "../i18n/useLanguage.js";
 import profilePhoto from "../assets/Potret_Formal_Pria_Bersetelan_Hitam-removebg-preview.png";
-import cvPdf from "../assets/CV-Emanuel-Thomas.pdf?no-inline";
+import cvPdf from "../assets/CV-Emanuel-Thomas-ATS.pdf?no-inline";
 
 const navigationLinks = [
   { key: "about", href: "#tentang-saya" },
@@ -120,7 +120,7 @@ export default function Navbar() {
             <a
               aria-label={t("nav.cv")}
               className="download-cv"
-              download="CV-Emanuel-Thomas.pdf"
+              download="CV-Emanuel-Thomas-ATS.pdf"
               href={cvPdf}
             >
               <Download aria-hidden="true" size={15} />
@@ -163,7 +163,7 @@ export default function Navbar() {
           <a
             aria-label={t("nav.cv")}
             className="mobile-download-cv"
-            download="CV-Emanuel-Thomas.pdf"
+            download="CV-Emanuel-Thomas-ATS.pdf"
             href={cvPdf}
             onClick={closeMobileMenu}
           >
