@@ -1566,6 +1566,15 @@ html.reveal-ready [data-reveal-item].is-visible {
     linear-gradient(135deg, #10233e, #0a192f 66%, #1e3a8a);
 }
 
+.project-art-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .project-art-grid {
   position: absolute;
   inset: 0;
@@ -1593,52 +1602,6 @@ html.reveal-ready [data-reveal-item].is-visible {
   text-transform: uppercase;
   backdrop-filter: blur(8px);
 }
-
-.project-art-symbol {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 76px;
-  height: 76px;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 24%);
-  border-radius: 24px;
-  background: rgb(255 255 255 / 10%);
-  box-shadow: 0 15px 50px rgb(0 0 0 / 16%);
-  color: var(--skyaccent);
-  transform: translate(-50%, -50%) rotate(-8deg);
-  backdrop-filter: blur(8px);
-}
-
-.project-art-backend .project-art-symbol {
-  color: #bfdbfe;
-  transform: translate(-50%, -50%) rotate(8deg);
-}
-
-.project-art-decoration {
-  position: absolute;
-  right: 12%;
-  bottom: 14%;
-  display: flex;
-  align-items: flex-end;
-  gap: 7px;
-  height: 54px;
-  opacity: 0.7;
-}
-
-.project-art-decoration span {
-  width: 10px;
-  border: 1px solid rgb(186 230 253 / 40%);
-  border-radius: 4px 4px 2px 2px;
-  background: rgb(56 189 248 / 35%);
-}
-
-.project-art-decoration span:nth-child(1) { height: 38%; }
-.project-art-decoration span:nth-child(2) { height: 76%; }
-.project-art-decoration span:nth-child(3) { height: 55%; }
-.project-art-decoration span:nth-child(4) { height: 100%; }
-.project-art-decoration span:nth-child(5) { height: 68%; }
 
 .project-card-meta {
   display: flex;
@@ -1773,9 +1736,9 @@ html.reveal-ready [data-reveal-item].is-visible {
 
 .project-dialog-panel {
   position: relative;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   max-height: calc(100dvh - 32px);
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   overflow: auto;
   border: 1px solid rgb(255 255 255 / 75%);
   border-radius: 24px;
@@ -1783,10 +1746,83 @@ html.reveal-ready [data-reveal-item].is-visible {
   box-shadow: 0 32px 90px rgb(10 25 47 / 28%);
 }
 
-.project-dialog-art {
-  height: auto;
-  min-height: 440px;
-  border-radius: 23px 0 0 23px;
+.project-dialog-gallery {
+  position: relative;
+  min-width: 0;
+  padding: 12px 54px 30px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.project-dialog-gallery-track {
+  display: flex;
+  width: 100%;
+  height: clamp(170px, 30dvh, 270px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.project-dialog-gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-dialog-gallery-slide {
+  width: 100%;
+  height: 100%;
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+.project-dialog-gallery-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #e2e8f0;
+  object-fit: contain;
+}
+
+.project-dialog-gallery-control {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid #dbe3ec;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 94%);
+  color: var(--deepnavy);
+  box-shadow: 0 5px 14px rgb(10 25 47 / 12%);
+  cursor: pointer;
+}
+
+.project-dialog-gallery-control.is-previous {
+  left: 10px;
+}
+
+.project-dialog-gallery-control.is-next {
+  right: 10px;
+}
+
+.project-dialog-gallery-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.project-dialog-gallery-count {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  transform: translateX(-50%);
 }
 
 .project-dialog-body {
@@ -2504,14 +2540,16 @@ html.reveal-ready [data-reveal-item].is-visible {
 
   .project-dialog-panel {
     max-height: calc(100dvh - 24px);
-    grid-template-columns: minmax(0, 1fr);
     border-radius: 20px;
   }
 
-  .project-dialog-art {
-    height: 176px;
-    min-height: 176px;
-    border-radius: 19px 19px 0 0;
+  .project-dialog-gallery {
+    padding: 10px 46px 28px;
+  }
+
+  .project-dialog-gallery-control {
+    width: 32px;
+    height: 32px;
   }
 
   .project-dialog-body {

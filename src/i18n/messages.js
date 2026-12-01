@@ -161,6 +161,9 @@ export const messages = {
       verified: "Terverifikasi",
       filterLabel: "Filter proyek",
       technologyLabel: "Teknologi proyek",
+      galleryLabel: "Galeri gambar proyek",
+      previousImage: "Gambar sebelumnya",
+      nextImage: "Gambar berikutnya",
       caseStudy: "Lihat detail studi kasus",
       hideCaseStudy: "Tutup detail studi kasus",
       architectureLabel: "Arsitektur backend",
@@ -241,13 +244,13 @@ export const messages = {
       meteFlow:
         "Pelanggan memilih produk dari katalog, mengirim pemesanan online, lalu menyelesaikan pembayaran digital melalui Midtrans.",
       meteBusiness:
-        "UMKM membutuhkan sistem penjualan online untuk menampilkan produk jambu mete, menerima pemesanan, dan mengelola transaksi.",
+        "Promosi Mete Perdana yang masih terbatas membuat produk jambu mete sulit dikenal oleh calon pelanggan di luar jangkauan yang ada. Dibutuhkan media digital untuk memperkenalkan produk secara lebih luas dan menarik, membantu calon pelanggan menemukan produk, serta membuka peluang menjangkau pasar yang lebih besar.",
       meteLocation: "Langga Lero, Kota Tambolaka, Kab. Sumba Barat Daya, NTT",
       agroRole: "Arsitek Backend",
-      agroTitle: "Sistem Pemasaran Agroeduwisata",
+      agroTitle: "Desa Hargorojo",
       agroDate: "2023 / 2026",
       agroDescription:
-        "Sistem pemasaran digital agroeduwisata yang menyatukan promosi destinasi dan produk lokal dalam satu katalog. Backend Laravel 12 mengelola data melalui skema relasional MySQL, sementara alur checkout menghubungkan pemesanan dengan Midtrans untuk pembayaran digital.",
+        "Website Desa Hargorojo dikembangkan sebagai media promosi digital yang memperkenalkan destinasi wisata dan produk lokal kepada masyarakat luas. Informasi mengenai potensi dan daya tarik desa disajikan dalam satu tempat agar calon pengunjung lebih mudah mengenal Hargorojo dan menemukan berbagai hal unggulan yang ditawarkan.",
       agroArchitecture:
         "Laravel 12 menangani logika backend untuk katalog dan alur pemesanan, dengan MySQL sebagai penyimpanan data relasional.",
       agroSchema:
@@ -255,8 +258,9 @@ export const messages = {
       agroFlow:
         "Pengunjung menelusuri katalog, melanjutkan pesanan ke checkout, lalu menggunakan Midtrans untuk proses pembayaran.",
       agroBusiness:
-        "Promosi produk lokal dan agroeduwisata yang tersebar perlu disatukan agar calon pengunjung dapat menemukan penawaran dan memesan lewat satu sistem.",
-      agroLocation: "Desa Hargorojo, Purworejo",
+        "Belum ada wadah digital untuk memperkenalkan Desa Hargorojo, padahal desa ini memiliki banyak potensi wisata dan produk lokal yang belum banyak diketahui masyarakat.",
+      agroLocation:
+        "Desa Hargorojo, Kecamatan Bagelen, Kabupaten Purworejo, Provinsi Jawa Tengah",
     },
   },
   en: {
@@ -420,6 +424,9 @@ export const messages = {
       verified: "Verified",
       filterLabel: "Filter projects",
       technologyLabel: "Project technologies",
+      galleryLabel: "Project image gallery",
+      previousImage: "Previous image",
+      nextImage: "Next image",
       caseStudy: "View case study details",
       hideCaseStudy: "Hide case study details",
       architectureLabel: "Backend architecture",
@@ -500,13 +507,13 @@ export const messages = {
       meteFlow:
         "Customers choose a catalog item, place an order online, and complete digital payment through Midtrans.",
       meteBusiness:
-        "The business needed an online sales system to showcase cashew products, receive orders, and manage transactions.",
+        "Limited promotion made Mete Perdana's cashew products difficult to discover beyond its existing customer base. A digital channel was needed to showcase the products, help potential customers find them, and reach a broader market.",
       meteLocation: "Langga Lero, Tambolaka City, Southwest Sumba, East Nusa Tenggara",
       agroRole: "Backend Architect",
-      agroTitle: "Agroedutourism Marketing System",
+      agroTitle: "Hargorojo Village",
       agroDate: "2023 / 2026",
       agroDescription:
-        "A digital agroedutourism marketing system that brings destination promotion and local products into one catalog. Its Laravel 12 backend manages data through a relational MySQL schema, while checkout connects orders to Midtrans for digital payment.",
+        "The Hargorojo Village website serves as a digital platform to promote its tourist destinations and local products to a wider audience. Information about the village's potential and attractions is brought together in one place, helping prospective visitors discover what Hargorojo has to offer.",
       agroArchitecture:
         "Laravel 12 handles backend logic for the catalog and ordering flow, with MySQL for relational data storage.",
       agroSchema:
@@ -514,8 +521,9 @@ export const messages = {
       agroFlow:
         "Visitors browse the catalog, continue to checkout, then use Midtrans to complete digital payment.",
       agroBusiness:
-        "Scattered promotion for local products and agroedutourism needed one system where visitors can discover offers and place orders.",
-      agroLocation: "Hargorojo Village, Purworejo",
+        "Hargorojo Village had no digital platform to showcase its many tourism and local-product offerings, which remained largely unknown to the public.",
+      agroLocation:
+        "Hargorojo Village, Bagelen District, Purworejo Regency, Central Java",
     },
   },
 };

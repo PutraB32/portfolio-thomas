@@ -1,27 +1,87 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Code2, Database, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "../i18n/useLanguage.js";
 
 function ProjectArtwork({ project, t, className = "" }) {
-  const ProjectIcon = project.category === "web" ? Code2 : Database;
-
   return (
     <div
       aria-hidden="true"
       className={`project-art project-art-${project.category} ${className}`}
     >
+      <img alt="" className="project-art-image" src={project.images[0]} />
       <div className="project-art-grid" />
       <span className="project-art-label">{t(project.roleKey)}</span>
-      <div className="project-art-symbol">
-        <ProjectIcon size={34} strokeWidth={1.5} />
+    </div>
+  );
+}
+
+function ProjectGallery({ project, t }) {
+  const galleryRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scrollToImage = (index) => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+
+    gallery.scrollTo({
+      left: gallery.clientWidth * index,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  };
+
+  return (
+    <div
+      aria-label={t("projects.galleryLabel")}
+      className="project-dialog-gallery"
+      role="region"
+    >
+      <div
+        className="project-dialog-gallery-track"
+        onScroll={(event) => {
+          const gallery = event.currentTarget;
+          const nextIndex = Math.round(gallery.scrollLeft / gallery.clientWidth);
+          setActiveIndex((currentIndex) =>
+            currentIndex === nextIndex ? currentIndex : nextIndex,
+          );
+        }}
+        ref={galleryRef}
+      >
+        {project.images.map((image, index) => (
+          <div className="project-dialog-gallery-slide" key={image}>
+            <img
+              alt={`${t(project.titleKey)} (${index + 1})`}
+              src={image}
+            />
+          </div>
+        ))}
       </div>
-      <div className="project-art-decoration">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
+      {project.images.length > 1 && (
+        <>
+          <button
+            aria-label={t("projects.previousImage")}
+            className="project-dialog-gallery-control is-previous"
+            disabled={activeIndex === 0}
+            onClick={() => scrollToImage(activeIndex - 1)}
+            type="button"
+          >
+            <ChevronLeft aria-hidden="true" size={20} />
+          </button>
+          <button
+            aria-label={t("projects.nextImage")}
+            className="project-dialog-gallery-control is-next"
+            disabled={activeIndex === project.images.length - 1}
+            onClick={() => scrollToImage(activeIndex + 1)}
+            type="button"
+          >
+            <ChevronRight aria-hidden="true" size={20} />
+          </button>
+          <span aria-live="polite" className="project-dialog-gallery-count">
+            {activeIndex + 1} / {project.images.length}
+          </span>
+        </>
+      )}
     </div>
   );
 }
@@ -121,7 +181,6 @@ export default function ProjectsSection({ activeTab, setActiveTab, projects }) {
               aria-label={`${t("projects.caseStudy")}: ${t(project.titleKey)}`}
               className="project-card"
               data-hover-card
-              data-reveal-item
               data-spotlight
               key={project.id}
               onClick={() => openProject(project)}
@@ -189,11 +248,7 @@ export default function ProjectsSection({ activeTab, setActiveTab, projects }) {
             >
               <X aria-hidden="true" size={19} />
             </button>
-            <ProjectArtwork
-              className="project-dialog-art"
-              project={selectedProject}
-              t={t}
-            />
+            <ProjectGallery project={selectedProject} t={t} />
             <div className="project-dialog-body">
               <div className="project-card-meta">
                 <span>{t(selectedProject.dateKey)}</span>
