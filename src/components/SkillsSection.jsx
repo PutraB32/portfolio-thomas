@@ -9,6 +9,7 @@ import {
 import { useLanguage } from "../i18n/useLanguage.js";
 import astronautImage from "../assets/astronaut.svg";
 import asteroidImage from "../assets/Batu .png";
+import antigravityLogo from "../assets/tech-logos/antigravity.svg";
 import canvaLogo from "../assets/tech-logos/canva.svg";
 import claudeLogo from "../assets/tech-logos/claude.svg";
 import cssLogo from "../assets/tech-logos/css.svg";
@@ -46,7 +47,13 @@ const webOverviewSkills = [
 ];
 const dataOverviewSkills = ["Excel", "Google Colab", "Power BI"];
 const languageOverviewSkills = ["PHP", "Python", "SQL"];
-const aiAgentOverviewSkills = ["Gemini", "Claude", "GPT", "Google Stitch"];
+const aiAgentOverviewSkills = [
+  "Gemini",
+  "Claude",
+  "GPT",
+  "Google Stitch",
+  "Antigravity",
+];
 const softSkillCards = [
   {
     Icon: Braces,
@@ -101,6 +108,7 @@ const overviewSkillLogos = {
   Claude: { src: claudeLogo },
   GPT: { src: gptLogo },
   "Google Stitch": { src: googleStitchLogo },
+  Antigravity: { src: antigravityLogo },
 };
 
 function SkillPills({ skills, tone = "blue" }) {
